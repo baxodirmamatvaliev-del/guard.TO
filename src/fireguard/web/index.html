@@ -1,52 +1,421 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FireGuard AI · Control room</title><link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>FireGuard AI</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer>
+</script>
 </head>
 <body>
-  <aside class="rail">
-    <a class="brand" href="/" aria-label="FireGuard home"><span class="brand-mark">F<span>G</span></span><span>FIREGUARD<small>VISION INTELLIGENCE</small></span></a>
-    <p class="rail-label">WORKSPACE</p>
-    <nav aria-label="Primary navigation">
-      <button class="nav active" data-view="live"><span aria-hidden="true">▦</span> Live monitoring</button>
-      <button class="nav" data-view="cameras"><span aria-hidden="true">◉</span> Camera management</button>
-      <button class="nav" data-view="events"><span aria-hidden="true">≡</span> Event history</button>
-    </nav>
-    <div class="rail-bottom"><span class="local-dot"></span> LOCAL PROCESSING<p>Video stays on this computer.<br>FireGuard-AI / Hybrid V3</p></div>
-  </aside>
-  <div class="workspace">
-    <header><div class="breadcrumb">OPERATIONS <span>/</span> CONTROL ROOM</div><div class="header-right"><span id="service" class="service">Connecting</span><time id="clock"></time></div></header>
-    <main>
-      <div class="page-heading"><div><p class="eyebrow">SITE OVERVIEW</p><h1 id="page-title">Live monitoring<span class="live-tag">LIVE</span></h1><p id="page-description" class="subtle">Every camera. One operational view.</p></div><div class="heading-actions"><button id="sound" class="secondary">Enable browser sound</button><button class="primary add-camera">+ Add camera</button></div></div>
-      <div id="notice" role="status" aria-live="polite" hidden></div>
-      <section class="metrics" aria-label="Monitoring summary">
-        <article><span class="metric-label">CAMERAS ONLINE</span><strong id="online">0 <small>/ 0</small></strong><span id="connection-note" class="metric-note">No cameras registered</span></article>
-        <article><span class="metric-label">ACTIVE ALERTS</span><strong id="alerts">0</strong><span class="metric-note"><i class="legend fire"></i> Fire <i class="legend smoke"></i> Smoke</span></article>
-        <article><span class="metric-label">PROCESSED FPS</span><strong id="fps">0.0</strong><span class="metric-note">Combined inference throughput</span></article>
-        <article><span class="metric-label">RECENT EVENTS</span><strong id="event-count">0</strong><span id="device" class="metric-note">Detector loads when monitoring starts</span></article>
-      </section>
-      <section id="live-view">
-        <div class="monitor-layout"><div><div class="section-heading"><h2>Camera feeds <span id="feed-count" class="count">0</span></h2><label class="filter">Show <select id="feed-filter"><option value="all">All cameras</option><option value="connected">Connected</option><option value="alert">Active alerts</option></select></label></div>
-          <div id="feeds" class="feed-grid"></div>
-          <div id="empty" class="empty"><div class="empty-icon" aria-hidden="true">▣</div><h3>Your monitoring workspace is ready</h3><p>Connect a MacBook camera, USB camera, network stream<br>or recorded video to begin monitoring.</p><button class="primary add-camera">+ Connect first camera</button><span>RTSP · ONVIF Profile S / T · DVR / NVR · Video files</span></div>
-        </div><aside class="activity"><div class="section-heading"><h2>Detection activity</h2><span class="pulse" aria-hidden="true"></span></div><div id="activity-list"></div><div class="activity-footer">Confirmed events include a snapshot when enabled.</div><div class="engine-card"><p class="eyebrow">DETECTION ENGINE</p><h3>Hybrid V3</h3><p>YOLO11n + Industrial YOLOv8n<br>OpenCV pixel evidence</p><div><i class="legend fire"></i> FIRE <i class="legend smoke"></i> SMOKE</div><small>Smoke evidence improves with a verified clear reference from the same camera.</small></div></aside></div>
-      </section>
-      <section id="cameras-view" hidden><div class="section-heading"><h2>Camera registry</h2><button id="discover" class="secondary">Discover cameras</button></div><p class="subtle">Discovery checks local indices 0–3 and ONVIF multicast on your current subnet.</p><div id="discovery-results"></div><div class="table-wrap"><table><thead><tr><th>Camera</th><th>Source</th><th>Detector</th><th>Connection</th><th>Actions</th></tr></thead><tbody id="camera-table"></tbody></table></div><p class="footnote">Network addresses and credentials remain in memory. Use a FIREGUARD_ environment variable for registrations that survive a restart.</p></section>
-      <section id="events-view" hidden><div class="section-heading"><h2>Event history</h2><span class="subtle">Latest 200 events · local storage</span></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Camera</th><th>Detection</th><th>Evidence</th></tr></thead><tbody id="event-table"></tbody></table></div></section>
-      <footer class="page-footer"><span>EXPERIMENTAL VISUAL MONITORING</span><span>Keep certified fire detection and response systems in place. Real CCTV video validation is pending.</span></footer>
-    </main>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="rail">
+  <a class="brand" href="/" aria-label="FireGuard AI">
+<span class="logo-mark">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>
+<span>FireGuard AI<small>VISUAL MONITORING</small>
+</span>
+</a>
+  <nav aria-label="Primary navigation">
+    <button class="nav active" data-view="overview">
+<span data-icon="grid">
+</span>
+<span>Overview</span>
+</button>
+    <button class="nav" data-view="live">
+<span data-icon="camera">
+</span>
+<span>Live cameras</span>
+</button>
+    <button class="nav" data-view="events">
+<span data-icon="bell">
+</span>
+<span>Event history</span>
+<b class="alert-count" hidden>
+</b>
+</button>
+    <button class="nav" data-view="cameras">
+<span data-icon="devices">
+</span>
+<span>Camera management</span>
+</button>
+  </nav>
+  <button class="nav settings-link" data-view="settings">
+<span data-icon="settings">
+</span>
+<span>Settings</span>
+</button>
+  <div class="rail-bottom">
+<span class="avatar">FG</span>
+<div>
+<strong>Local workspace</strong>
+<p>FireGuard AI</p>
+</div>
+</div>
+</aside>
+<header class="mobile-header">
+<a class="brand" href="/">
+<span class="logo-mark">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>
+<strong>FireGuard AI</strong>
+</a>
+<button class="icon-button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+<span data-icon="menu">
+</span>
+</button>
+</header>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile menu" hidden>
+<button class="nav" data-view="settings">
+<span data-icon="settings">
+</span>
+<span>Settings</span>
+</button>
+<button class="secondary add-camera">
+<span data-icon="plus">
+</span>
+<span>Add camera</span>
+</button>
+</nav>
+<div class="workspace">
+<main id="main" tabindex="-1">
+  <header class="page-heading">
+<div>
+<div class="service-line">
+<i class="status-pulse">
+</i>
+<span id="service">Connecting</span>
+</div>
+<h1 id="page-title">Overview</h1>
+<p id="page-description" class="subtle">Live cameras and recent detection events.</p>
+</div>
+    <div class="heading-actions">
+<label class="search-box">
+<span data-icon="search">
+</span>
+<input id="camera-search" type="search" placeholder="Search cameras" aria-label="Search cameras">
+<kbd>⌘ K</kbd>
+</label>
+<button id="language" class="secondary" lang="en" aria-label="Switch to English">EN</button>
+<button class="icon-button" id="notifications" aria-label="Event history">
+<span data-icon="bell">
+</span>
+<i class="notification-dot" hidden>
+</i>
+</button>
+<button class="primary add-camera">
+<span data-icon="plus">
+</span>
+<span>Add camera</span>
+</button>
+</div>
+  </header>
+  <div id="notice" role="status" aria-live="polite" hidden>
+</div>
+  <section class="metrics" aria-label="Monitoring summary">
+    <article>
+<span class="stat-icon blue" data-icon="camera">
+</span>
+<div>
+<span class="metric-label">Cameras online</span>
+<div class="metric-value">
+<strong id="online">—</strong>
+</div>
+<span id="connection-note" class="metric-note">Connecting</span>
+</div>
+</article>
+    <article>
+<span class="stat-icon red" data-icon="bell">
+</span>
+<div>
+<span class="metric-label">Active alerts</span>
+<div class="metric-value">
+<strong id="alerts">—</strong>
+</div>
+<span class="metric-note">Cameras with confirmed detections</span>
+</div>
+</article>
+    <article>
+<span class="stat-icon orange" data-icon="play">
+</span>
+<div>
+<span class="metric-label">Processed FPS</span>
+<div class="metric-value">
+<strong id="fps">—</strong>
+</div>
+<span class="metric-note">Combined inference throughput</span>
+</div>
+</article>
+    <article>
+<span class="stat-icon green" data-icon="clock">
+</span>
+<div>
+<span class="metric-label">Recent events</span>
+<div class="metric-value">
+<strong id="event-count">—</strong>
+</div>
+<span class="metric-note">Latest 200 stored events</span>
+</div>
+</article>
+  </section>
+  <section id="live-view">
+<div class="monitor-layout">
+    <section class="panel camera-panel">
+<div class="section-heading">
+<div>
+<h2>Live cameras <span id="feed-count" class="count">0</span>
+</h2>
+<p class="subtle">Real camera frames · backend detection overlays</p>
+</div>
+<div class="filter-tabs" role="group" aria-label="Camera filter">
+<button data-filter="all" class="active" aria-pressed="true">All</button>
+<button data-filter="connected" aria-pressed="false">Online</button>
+<button data-filter="offline" aria-pressed="false">Offline</button>
+</div>
+<select id="feed-filter" aria-label="Camera filter" hidden>
+<option value="all">All</option>
+<option value="connected">Online</option>
+<option value="offline">Offline</option>
+</select>
+</div>
+      <div id="feeds" class="feed-grid">
+</div>
+<div id="empty" class="empty">
+<span data-icon="camera">
+</span>
+<h3>Your monitoring workspace is ready</h3>
+<p>Connect a camera to begin monitoring.</p>
+<button class="primary add-camera">
+<span data-icon="plus">
+</span>
+<span>Add camera</span>
+</button>
+<small>MacBook / USB · RTSP · ONVIF S / T · DVR / NVR</small>
+</div>
+      <button class="view-all nav" data-view="cameras">Manage cameras <span data-icon="chevron">
+</span>
+</button>
+    </section>
+    <aside class="panel activity">
+<div class="section-heading">
+<div>
+<h2>Recent alerts</h2>
+<p class="subtle">Recorded detection events</p>
+</div>
+<button class="text-button nav" data-view="events">View all</button>
+</div>
+<div id="activity-list">
+</div>
+<div class="response-card">
+<span class="stat-icon blue" data-icon="bell">
+</span>
+<div>
+<strong>Browser alert sound</strong>
+<p class="subtle">Sound for new events in this browser</p>
+</div>
+<button id="sound" class="secondary">Enable</button>
+</div>
+</aside>
   </div>
-  <dialog id="camera-dialog" aria-labelledby="dialog-title"><form id="camera-form"><div class="dialog-heading"><div><p class="eyebrow">CAMERA SETUP</p><h2 id="dialog-title">Connect a camera</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div>
-    <label>Camera name<input name="name" required maxlength="80" placeholder="e.g. Production hall 01" autocomplete="off"></label>
-    <div class="form-row"><label>Source type<select name="kind"><option value="local">MacBook / USB camera</option><option value="stream">RTSP / DVR / NVR stream</option><option value="onvif">ONVIF Profile S / T</option><option value="file">Recorded video file</option></select></label><label>Detector<select name="detector"><option value="hybrid">Hybrid V3 · both models</option><option value="yolo">YOLO11n · smoke only</option><option value="opencv">OpenCV · fire candidates</option></select></label></div>
-    <label id="source-label">Camera index<input name="source" value="0" required autocomplete="off"></label>
-    <div id="credential-fields" class="form-row" hidden><label>Username<input name="username" autocomplete="off"></label><label>Password<input name="password" type="password" autocomplete="new-password"></label></div>
-    <label id="env-field" hidden>Environment variable (optional)<input name="source_env" placeholder="FIREGUARD_CAMERA_1" autocomplete="off"><small>Set it before starting FireGuard. Its value is never returned to the dashboard.</small></label>
-    <div id="onvif-fields" hidden><button type="button" id="load-profiles" class="secondary">Load camera profiles</button><label>Stream profile<select name="profile"><option value="">Load profiles first</option></select></label></div>
-    <label>Verified clear reference image (optional)<input name="reference_path" placeholder="/absolute/path/to/clear-camera-scene.jpg" autocomplete="off" aria-describedby="reference-help"></label><small id="reference-help">Use a smoke-free and fire-free image from this camera. Geometric alignment is checked automatically.</small>
-    <p id="persistence-note" class="form-note">Local camera registrations are saved on this computer.</p><p id="form-error" role="alert"></p>
-    <div class="dialog-footer"><button type="button" id="cancel-dialog" class="secondary">Cancel</button><button type="submit" class="primary">Register camera</button></div>
-  </form></dialog>
-</body></html>
+</section>
+  <section id="cameras-view" class="panel" hidden>
+<div class="section-heading">
+<div>
+<h2>Camera registry</h2>
+<p class="subtle">Connect, test and manage your video sources.</p>
+</div>
+<button id="discover" class="secondary">
+<span data-icon="wifi">
+</span>
+<span>Discover cameras</span>
+</button>
+</div>
+<div id="discovery-results">
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Camera</th>
+<th>Source</th>
+<th>Detector</th>
+<th>Connection</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="camera-table">
+</tbody>
+</table>
+</div>
+<p class="footnote">Discovery checks local indices 0–3 and ONVIF multicast on your current subnet.</p>
+</section>
+  <section id="events-view" class="panel" hidden>
+<div class="section-heading">
+<div>
+<h2>Event history</h2>
+<p class="subtle">Latest 200 stored events · Asia/Seoul</p>
+</div>
+<span class="legend">
+<i class="fire">
+</i> FIRE <i class="smoke">
+</i> SMOKE</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Camera</th>
+<th>Detection</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody id="event-table">
+</tbody>
+</table>
+</div>
+</section>
+  <section id="settings-view" class="panel" hidden>
+<div class="section-heading">
+<h2>Settings</h2>
+</div>
+<div class="settings-content">
+<h3>Language</h3>
+<p class="subtle">Korean is the default language.</p>
+<button id="settings-language" class="secondary">English / 한국어</button>
+<h3>Browser alert sound</h3>
+<p class="subtle">Sound for new events in this browser</p>
+<button id="settings-sound" class="secondary">Enable</button>
+<h3>Local processing</h3>
+<p id="device" class="subtle">Detector loads when monitoring starts</p>
+</div>
+</section>
+  <section id="camera-summary" class="sites-row">
+<div class="summary-heading">
+<h2>Registered cameras</h2>
+<button class="text-button nav" data-view="cameras">Manage cameras</button>
+</div>
+<div id="summary-cards" class="site-grid">
+</div>
+</section>
+  <footer class="page-footer">
+<span>FireGuard AI · Local workspace</span>
+<time id="clock">
+</time>
+</footer>
+</main>
+</div>
+<nav class="bottom-nav" aria-label="Primary navigation">
+<button class="nav active" data-view="overview">
+<span data-icon="grid">
+</span>
+<span>Overview</span>
+</button>
+<button class="nav" data-view="live">
+<span data-icon="camera">
+</span>
+<span>Live cameras</span>
+</button>
+<button class="nav" data-view="events">
+<span data-icon="bell">
+</span>
+<span>Event history</span>
+</button>
+<button class="nav" data-view="cameras">
+<span data-icon="devices">
+</span>
+<span>Camera management</span>
+</button>
+</nav>
+<dialog id="camera-dialog" aria-labelledby="dialog-title">
+<form id="camera-form">
+<div class="dialog-heading">
+<div>
+<p class="eyebrow">CAMERA SETUP</p>
+<h2 id="dialog-title">Connect a camera</h2>
+</div>
+<button type="button" class="icon-button" id="close-dialog" aria-label="Close">
+<span data-icon="close">
+</span>
+</button>
+</div>
+<label>Camera name<input name="name" required maxlength="80" placeholder="e.g. Production hall 01" autocomplete="off">
+</label>
+<div class="form-row">
+<label>Source type<select name="kind">
+<option value="local">MacBook / USB camera</option>
+<option value="stream">RTSP / DVR / NVR stream</option>
+<option value="onvif">ONVIF Profile S / T</option>
+<option value="file">Recorded video file</option>
+</select>
+</label>
+<label>Detector<select name="detector">
+<option value="hybrid">Hybrid V3 · both models</option>
+<option value="yolo">YOLO11n · smoke only</option>
+<option value="opencv">OpenCV · fire candidates</option>
+</select>
+</label>
+</div>
+<label id="source-label">Camera index<input name="source" value="0" required autocomplete="off">
+</label>
+<div id="credential-fields" class="form-row" hidden>
+<label>Username<input name="username" autocomplete="off">
+</label>
+<label>Password<input name="password" type="password" autocomplete="new-password">
+</label>
+</div>
+<label id="env-field" hidden>Environment variable (optional)<input name="source_env" placeholder="FIREGUARD_CAMERA_1" autocomplete="off">
+<small>Set it before starting FireGuard. Its value is never returned to the dashboard.</small>
+</label>
+<div id="onvif-fields" hidden>
+<button type="button" id="load-profiles" class="secondary">Load camera profiles</button>
+<label>Stream profile<select name="profile">
+<option value="">Load profiles first</option>
+</select>
+</label>
+</div>
+<label>Verified clear reference image (optional)<input name="reference_path" placeholder="/absolute/path/to/clear-camera-scene.jpg" autocomplete="off" aria-describedby="reference-help">
+</label>
+<small id="reference-help">Use a smoke-free and fire-free image from this camera. Geometric alignment is checked automatically.</small>
+<p id="persistence-note" class="form-note">Local camera registrations are saved on this computer.</p>
+<p id="form-error" role="alert">
+</p>
+<div class="dialog-footer">
+<button type="button" id="cancel-dialog" class="secondary">Cancel</button>
+<button type="submit" class="primary">Register camera</button>
+</div>
+</form>
+</dialog>
+<dialog id="frame-dialog" aria-labelledby="frame-title">
+<div class="dialog-heading">
+<div>
+<h2 id="frame-title">
+</h2>
+<p id="frame-status" class="subtle">
+</p>
+</div>
+<button id="close-frame" class="icon-button" aria-label="Close">
+<span data-icon="close">
+</span>
+</button>
+</div>
+<img id="large-frame" alt="">
+<p id="frame-unavailable" class="empty">Detection unavailable</p>
+<div id="frame-actions" class="dialog-footer">
+</div>
+</dialog>
+</body>
+</html>

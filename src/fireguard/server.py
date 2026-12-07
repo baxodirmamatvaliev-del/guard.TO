@@ -85,7 +85,8 @@ class Handler(BaseHTTPRequestHandler):
             if target.parent == directory and target.suffix == '.jpg' and target.is_file():
                 return self.send(200, target.read_bytes(), 'image/jpeg')
         assets = {'/': ('index.html', 'text/html; charset=utf-8'),
-                  '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css')}
+                  '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css'),
+                  '/manrope.ttf': ('manrope.ttf', 'font/ttf')}
         if path in assets:
             name, content_type = assets[path]
             return self.send(200, (WEB/name).read_bytes(), content_type)
