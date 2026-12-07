@@ -1,0 +1,5 @@
+# OpenCV va mahalliy panel; YOLO alohida requirements-yolo.txt da.
+opencv-python>=4.9,<6
+PyYAML>=6.0,<7
+
+

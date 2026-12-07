@@ -1,0 +1,49 @@
+model:
+  # Asl vaznlar faqat o'qiladi, Smoke papkasi o'zgarmaydi.
+  weights: ../Smoke/runs/resume_20261206_210929_214777/weights/best.pt
+  smoke_weights: ../Smoke/runs/resume_20261206_210929_214777/weights/best.pt
+  industrial_weights: ../Smoke/industrial_fire_smoke.pt
+  tiled: true  # Hybrid V3 ning asl to'liq kadr va crop yo'li.
+  confidence: 0.60
+  iou: 0.45
+  image_size: 1280
+  device: auto
+  target_labels: [fire, flame, smoke]
+
+verification:
+  # Ballning o'zi yetmaydi: yangi quti harakat dalilini ham ko'rsatishi kerak.
+  fire_confidence: 0.15
+  smoke_confidence: 0.20
+  smoke_pair_strong: 0.65
+  smoke_pair_weak: 0.25
+  min_samples: 3
+  min_seconds: 0.8
+  max_gap_seconds: 6.0
+  window_seconds: 6.0
+
+opencv:
+  # Heuristic flame-colour detector used by main.py (no trained model needed).
+  min_area: 600
+  hsv_lower: [0, 110, 170]
+  hsv_upper: [38, 255, 255]
+  min_warm_pixel_ratio: 0.20
+
+video:
+  # 0 = default webcam. For RTSP, prefer the FIREGUARD_SOURCE environment
+  # variable so credentials are not stored in this file.
+  source: 0
+  display: true
+  reconnect_attempts: 5
+  reconnect_delay_seconds: 2.0
+
+alert:
+  confirm_seconds: 3.0
+  # Dinamik tekshiruvdan keyin 3 namuna va kamida 3 soniya talab qilinadi.
+  min_positive_frames: 3
+  max_detection_gap_seconds: 6.0
+  cooldown_seconds: 10.0
+  audible_bell: true  # Play a system sound on macOS when an alert is emitted.
+  event_log: events/alerts.jsonl
+  save_snapshot: true
+  snapshot_directory: events
+
