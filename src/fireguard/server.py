@@ -20,6 +20,7 @@ from .onvif import OnvifClient, discover
 WEB = Path(__file__).parent / 'web'
 
 
+# Mahalliy server kamera holatini va xavfsiz API tokenini saqlaydi.
 class DashboardServer(ThreadingHTTPServer):
     daemon_threads = True
 
@@ -35,6 +36,7 @@ class DashboardServer(ThreadingHTTPServer):
         super().server_close()
 
 
+# HTTP so‘rovlarini tekshiradi va panelga kerakli javoblarni beradi.
 class Handler(BaseHTTPRequestHandler):
     server: DashboardServer
 
@@ -92,6 +94,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, (WEB/name).read_bytes(), content_type)
         self.send(404, {'error': 'Not found'})
 
+    # O‘zgartiruvchi so‘rovlar token va manba tekshiruvidan o‘tadi.
     def do_POST(self):
         origin = self.headers.get('Origin')
         expected = f'http://{self.headers.get("Host", "")}'
@@ -115,6 +118,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             self.send(500, {'error': 'Operation failed. Check the local configuration and model files.'})
 
+    # Kamera amallarini mavjud ro‘yxat va monitor orqali bajaradi.
     def action(self, path, data):
         registry, monitor = self.server.registry, self.server.monitor
         if path == '/api/discover':

@@ -7,6 +7,7 @@ import sys
 import time
 
 
+# So‘nggi kadrni umumiy xotirada navbatsiz uzatadi.
 class FrameSlot:
     """Umumiy xotira: jarayon uzilsa ham katta pipe yozuvi bloklamaydi."""
 
@@ -80,6 +81,7 @@ def open_capture(source):
     return cv2.VideoCapture(source)
 
 
+# Kadrni o‘qib, faqat eng yangi natijani monitorga yetkazadi.
 def _capture_worker(source, frames, messages, stop, retry_delay, probe):
     # FFmpeg/OpenCV xatolari URL yoki parolni stdout/stderr ga chiqarmaydi.
     with open(os.devnull, 'w') as sink:
@@ -134,6 +136,7 @@ def _capture_worker(source, frames, messages, stop, retry_delay, probe):
         stop.wait(retry_delay)
 
 
+# Har manbani alohida jarayonda ochib, uzilishlarda qayta ulaydi.
 class Capture:
     def __init__(self, source, retry_delay=2, probe=False):
         ctx = mp.get_context('spawn')

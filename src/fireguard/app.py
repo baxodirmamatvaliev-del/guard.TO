@@ -1,3 +1,5 @@
+"""Yakka kamera ilovasini mavjud detektor va ogohlantirishlarga ulaydi."""
+
 from __future__ import annotations
 
 import logging

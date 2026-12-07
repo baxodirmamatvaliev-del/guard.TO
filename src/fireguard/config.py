@@ -1,3 +1,5 @@
+"""YAML sozlamalarini tekshiradi va fayl yo‘llarini aniqlaydi."""
+
 from __future__ import annotations
 
 import os
@@ -85,6 +87,7 @@ def _source(value: Any) -> int | str:
     return int(text) if text.isdigit() else text
 
 
+# Sozlamalarni tekshiradi va nisbiy yo‘llarni loyiha ildiziga bog‘laydi.
 def load_config(path: str | Path) -> AppConfig:
     config_path = Path(path).expanduser().resolve()
     with config_path.open("r", encoding="utf-8") as handle:

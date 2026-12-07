@@ -1,3 +1,5 @@
+"""YOLO modelidan olov va tutun qutilarini oladi."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,6 +1,6 @@
 'use strict';
 
-// Tarjima kalitlari inglizcha matnga mos keladi.
+// Mahalliy API ma'lumotlari, kamera boshqaruvi va ikki tilni ko'rsatadi.
 const translations = {
   "Skip to content": "본문으로 건너뛰기",
   "Overview": "대시보드",

@@ -1,4 +1,4 @@
-"""Optional YOLO monitor; requires requirements-yolo.txt and trained weights."""
+"""YOLO rejimidagi yakka kamera dasturini ishga tushiradi."""
 
 from __future__ import annotations
 

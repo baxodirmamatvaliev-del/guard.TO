@@ -1,3 +1,5 @@
+"""OpenCV yordamida olov rangiga o‘xshash hududlarni topadi."""
+
 from __future__ import annotations
 
 from typing import Any

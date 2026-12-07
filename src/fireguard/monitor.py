@@ -13,6 +13,7 @@ from .tracking import DetectionTracker
 from .hybrid.verification import StreamVerifier
 
 
+# Har kamera uchun kadr, holat va detektor dalillarini alohida saqlaydi.
 class CameraSession:
     def __init__(self, camera, config):
         self.camera, self.config = camera, config
@@ -49,6 +50,7 @@ class CameraSession:
             reference_available=self.reference is not None)
 
 
+# Kameralarni bitta ishchi oqimda kuzatadi va hodisalarni yozadi.
 class Monitor:
     def __init__(self, config, registry):
         self.config, self.registry = config, registry
@@ -148,6 +150,7 @@ class Monitor:
                         self.detector_errors.add(session.camera.detector)
             self.stop.wait(.01)
 
+    # Bitta kameraning eng yangi kadrini tekshiradi va natijani yangilaydi.
     def step(self, session):
         import cv2
         from .hybrid.engine import annotate

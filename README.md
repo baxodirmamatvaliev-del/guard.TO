@@ -5,6 +5,27 @@ dashboard. `main.py`, `yolo_main.py`, the original OpenCV detector, alert storag
 and temporal logic remain in the same project. The previous README is preserved
 in `docs/README-original.md`. No training was run and no original weights were changed.
 
+## Project structure
+
+| Path | Responsibility |
+| --- | --- |
+| `dashboard.py` | Local dashboard entry point |
+| `main.py`, `yolo_main.py` | Single-camera diagnostic entry points |
+| `src/fireguard/server.py` | Local API and static dashboard files |
+| `src/fireguard/cameras.py`, `capture.py`, `onvif.py` | Camera registration, frame capture and ONVIF |
+| `src/fireguard/monitor.py`, `alerts.py` | Independent camera states, events, snapshots and audio |
+| `src/fireguard/hybrid/` | Existing YOLO/OpenCV evidence and temporal verification |
+| `src/fireguard/web/` | Korean/English dashboard HTML, JavaScript, CSS and font |
+| `config.yaml`, `requirements*.txt` | Local configuration and install requirements |
+| `tests/`, `docs/` | Automated tests and validation notes |
+| `START_MAC.command`, `INSTALL_KO.md` | macOS demo startup and Korean guide |
+
+For a clean demo installation, extract `FireGuard-AI-V1.0.zip`, follow
+[`INSTALL_KO.md`](INSTALL_KO.md), then run `START_MAC.command`. The release
+contains local model copies and does not need the neighboring Smoke workspace.
+The source checkout's `config.yaml` still points to the original read-only
+Smoke files; the release copy uses the bundled `models/` files.
+
 ## Start
 
 The repaired environment is ready on this Mac:

@@ -39,6 +39,7 @@ def authenticated_uri(uri, username='', password=''):
 
 
 @dataclass
+# Kamera manbasi va oshkor qilinadigan maydonlarni ajratadi.
 class Camera:
     id: str
     name: str
@@ -58,6 +59,7 @@ class Camera:
                     detector=self.detector, persistent=bool(self.source_env) or isinstance(self.source, int))
 
 
+# Ro‘yxatdan o‘tgan kameralarni va xavfsiz saqlashni boshqaradi.
 class CameraRegistry:
     def __init__(self, path):
         self.path, self.lock = Path(path), threading.RLock()

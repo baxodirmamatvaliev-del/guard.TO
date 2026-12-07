@@ -1,3 +1,5 @@
+"""Ixtiyoriy model o‘qitish buyruqlarini ajratadi; demo uni ishlatmaydi."""
+
 from __future__ import annotations
 
 import argparse

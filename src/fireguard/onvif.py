@@ -32,6 +32,7 @@ def parse_xml(raw):
     return ET.fromstring(raw)
 
 
+# Mahalliy tarmoqdagi ONVIF qurilmalarini multicast bilan izlaydi.
 def discover(timeout=2):
     probe = f'''<e:Envelope xmlns:e="http://www.w3.org/2003/05/soap-envelope"
       xmlns:a="http://schemas.xmlsoap.org/ws/2004/08/addressing"
@@ -65,6 +66,7 @@ def discover(timeout=2):
     return list(found.values())
 
 
+# ONVIF xizmatlari orqali profil va oqim manzilini oladi.
 class OnvifClient:
     def __init__(self, endpoint, username='', password='', timeout=4):
         parsed = urlsplit(endpoint)

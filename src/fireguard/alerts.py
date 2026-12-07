@@ -1,3 +1,5 @@
+"""Tasdiqlangan hodisalar, ovoz va suratlarni saqlaydi."""
+
 from __future__ import annotations
 
 import json
@@ -11,6 +13,7 @@ from typing import Any
 from .detector import Detection
 
 
+# Tasdiqlangan hodisa, surat va ovozli ogohlantirishni yozadi.
 class AlertManager:
     def __init__(
         self,
