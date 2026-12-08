@@ -2,8 +2,8 @@
 
 The existing Python/OpenCV project now includes a local industrial multi-camera
 dashboard. `main.py`, `yolo_main.py`, the original OpenCV detector, alert storage,
-and temporal logic remain in the same project. The previous README is preserved
-in `docs/README-original.md`. No training was run and no original weights were changed.
+and temporal logic remain in the same project. No training was run and no
+original weights were changed.
 
 ## Project structure
 
@@ -34,7 +34,11 @@ The repaired environment is ready on this Mac:
 .venv/bin/python dashboard.py
 ```
 
-Open **http://127.0.0.1:8765**. Register a camera, test its connection, then start
+Open **http://127.0.0.1:8765**. On first launch, create an administrator ID, name and password of at least 12 characters. The salted scrypt hash is stored in `data/admin.json` with owner-only permissions; the password is never stored. Log in to access the dashboard, camera frames, snapshots and API. Sessions last eight hours and end on logout or server restart. Keep this local service on a trusted Mac; it listens only on loopback and does not provide HTTPS for remote access.
+
+`START_MAC.command` opens the dashboard after the server starts. If port 8765 is busy, FireGuard chooses a free local port and prints the working URL in the terminal.
+
+Register a camera, test its connection, then start
 monitoring. Cameras do not start automatically after a service restart.
 
 The original single-window entry points still work:
@@ -151,8 +155,8 @@ browser audio requires its enable button. Audio-device audibility is not certifi
 
 ## Environment and portability
 
-The old Python 3.13 environment referenced a missing interpreter. It is preserved
-as `.venv-preserved-313`. The repaired `.venv` runs Python 3.14.4, installs PyYAML,
+The old Python 3.13 environment referenced a missing interpreter and was removed.
+The repaired `.venv` runs Python 3.14.4, installs PyYAML,
 and reuses the already working Smoke packages through a local `.pth` entry. Keep
 the adjacent Smoke environment in place for this installation.
 

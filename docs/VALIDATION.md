@@ -2,6 +2,9 @@
 
 Historical integration checks. The subsequent detector-quality work and current
 before/after measurements are in [DETECTION_QUALITY.md](DETECTION_QUALITY.md).
+The transient output files and the pre-authentication manual dashboard check
+mentioned below were removed during the 8 December cleanup; this is a historical
+record, not a current test command.
 
 ## Scope and preservation
 

@@ -1105,3 +1105,21 @@ form small,.form-note {
 @media (max-width:639px) {
   .text-button, .view-all, .activity-item a, .table-wrap a { min-height:44px; display:inline-flex; align-items:center; }
 }
+/* Administrator kirishi va sessiya tugmalarining ko‘rinishi. */
+.admin-meta {min-width:0;flex:1;overflow:hidden}
+.admin-meta strong {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout {border-radius:8px;color:var(--muted);padding:8px}
+.logout:hover {background:#ffffff10;color:#fff}
+.login-page {min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0%,#14213b 0,#080b10 46%)}
+.login-shell {width:min(100%,420px)}
+.login-top {display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.login-card {border:1px solid var(--border);background:#0d1118;border-radius:18px;padding:32px;box-shadow:0 24px 80px #0006}
+.login-card h1 {font-size:25px;color:#fff;margin-bottom:8px}
+.login-card .subtle {margin-bottom:26px}
+.login-card label {display:block;font-size:12px;font-weight:700;margin:16px 0 7px}
+.login-card input {width:100%;height:44px;border:1px solid #273244;border-radius:9px;background:#090d13;color:#fff;padding:0 13px}
+.login-card .primary {width:100%;margin-top:24px;height:44px;justify-content:center}
+.login-card #login-error {color:#fca5a5;margin-top:14px;font-size:12px}
+.login-footer {text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(max-width:520px){.login-card{padding:24px}}
+.rail-bottom .logout {font-size:10px;white-space:nowrap;padding:7px 4px}

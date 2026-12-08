@@ -9,9 +9,12 @@ if [[ ! -x .venv/bin/python ]]; then
 fi
 .venv/bin/python - <<'PY'
 import cv2, torch, ultralytics, yaml
-from pathlib import Path
-assert Path('models/yolo11n-smoke.pt').is_file()
-assert Path('models/industrial-yolov8n.pt').is_file()
+from src.fireguard.config import load_config
+
+model = load_config('config.yaml').model
+missing = [str(path) for path in {model.weights, model.smoke_weights, model.industrial_weights}
+           if not path.is_file()]
+if missing:
+    raise SystemExit('Model fayli topilmadi: ' + ', '.join(missing))
 PY
-open 'http://127.0.0.1:8765' || true
-exec .venv/bin/python dashboard.py --config config.yaml --port 8765
+exec .venv/bin/python dashboard.py --config config.yaml --port 8765 --open

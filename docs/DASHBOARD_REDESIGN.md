@@ -1,5 +1,8 @@
 # FireGuard AI dashboard — 7 December 2026
 
+Historical QA output paths below were removed during the 8 December cleanup.
+The production dashboard and its regression tests remain in `src/` and `tests/`.
+
 The existing Python HTTP server and vanilla HTML/CSS/JavaScript application are
 preserved. The design reference is [CCTV Smoke Monitoring Panel in Figma Make](https://www.figma.com/make/q2aLRHWFWwvqWZPKNsvjqT/CCTV-Smoke-Monitoring-Panel).
 Figma MCP successfully supplied its original React source, CSS and inline SVG

@@ -9,6 +9,8 @@ const translations = {
   "Camera management": "카메라 관리",
   "Settings": "설정",
   "Local workspace": "로컬 작업 공간",
+  "Administrator": "관리자",
+  "Logout": "로그아웃",
   "Connecting": "연결 중",
   "Live cameras and recent detection events.": "실시간 카메라와 최근 감지 이벤트를 확인하세요.",
   "Search cameras": "카메라 검색",
@@ -258,6 +260,12 @@ function applyLanguage() {
   });
   staticAttributes.forEach(([node, attr, key]) => node.setAttribute(attr, t(key)));
   $('#language').textContent = locale === 'ko' ? 'EN' : '한국어';
+  $('#admin-role').textContent = t('Administrator');
+  document.querySelectorAll('.logout').forEach(node => {
+    node.setAttribute('aria-label', t('Logout'));
+    node.title = t('Logout');
+    node.textContent = t('Logout');
+  });
   $('#language').lang = locale === 'ko' ? 'en' : 'ko';
   $('#language').setAttribute('aria-label', locale === 'ko' ? 'Switch to English' : '한국어로 전환');
   registryKey = historyKey = summaryKey = '';
@@ -284,6 +292,10 @@ async function request(path, options = {}) {
     signal: AbortSignal.timeout(20000),
     cache: 'no-store'
   });
+  if (response.status === 401) {
+    location.replace('/login');
+    throw new Error('Authentication required');
+  }
   const result = await response.json();
   if (!response.ok) throw new Error(t(result.error || 'Request failed'));
   return result;
@@ -574,6 +586,10 @@ async function refresh() {
   try {
     const state = await request('/api/state');
     token = state.token;
+    if (state.admin) {
+      $('#admin-name').textContent = state.admin.name;
+      $('#admin-avatar').textContent = state.admin.name.trim().slice(0, 1).toUpperCase();
+    }
     cameras = state.cameras;
     events = state.events;
     devices = state.devices;
@@ -822,6 +838,10 @@ function toggleLanguage() {
   notice('');
   applyLanguage();
 }
+document.querySelectorAll('.logout').forEach(node => node.addEventListener('click', async () => {
+  try { await fetch('/api/auth/logout', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'}); }
+  finally { location.replace('/login'); }
+}));
 $('#language').addEventListener('click', toggleLanguage);
 $('#settings-language').addEventListener('click', toggleLanguage);
 function updateClock() {
